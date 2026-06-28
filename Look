@@ -1,0 +1,139 @@
+export default {
+  async fetch(request, env, ctx) {
+    const html = `
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NourAI - Assistant IA pour Médecins & Avocats</title>
+    <meta name="description" content="NourAI automatise votre communication client et la prise de rendez-vous. Une solution IA sécurisée et conçue pour les professionnels de santé et du droit.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Header / Navigation -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold">N</div>
+                <span class="font-bold text-xl text-slate-900">NourAI</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#fonctionnalites" class="text-slate-600 hover:text-indigo-600">Fonctionnalités</a>
+                <a href="#securite" class="text-slate-600 hover:text-indigo-600">Sécurité</a>
+                <a href="#contact" class="text-slate-600 hover:text-indigo-600">Contact</a>
+            </div>
+            <a href="#contact" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-indigo-700 transition">Essai Gratuit</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
+                Votre Assistante IA pour <br> <span class="text-indigo-400">Médecins</span> & <span class="text-indigo-400">Avocats</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto mb-10">
+                Automatisez la communication avec vos clients et la prise de rendez-vous. Gagnez du temps, ne manquez plus aucun appel, tout en garantissant la confidentialité absolue de vos données.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#contact" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 px-8 rounded-lg text-lg transition">Démarrer maintenant</a>
+                <a href="#fonctionnalites" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-8 rounded-lg text-lg transition">Découvrir comment</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem / Solution -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold text-slate-900 mb-12">Conçu pour les exigences de votre profession</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                <!-- Card Médecins -->
+                <div class="bg-slate-50 p-8 rounded-2xl card-hover border border-slate-100">
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4 text-2xl">🩺</div>
+                    <h3 class="text-2xl font-bold mb-3">Pour les Médecins</h3>
+                    <p class="text-slate-600 mb-4">Réduisez la charge administrative de votre secrétariat médical.</p>
+                    <ul class="text-left text-slate-700 space-y-2">
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✔</span> Prise de rendez-vous automatisée 24/7</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✔</span> Triage des urgences avec empathie</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✔</span> Rappels de RDV par SMS/Email</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✔</span> Respect absolu du secret médical</li>
+                    </ul>
+                </div>
+
+                <!-- Card Avocats -->
+                <div class="bg-slate-50 p-8 rounded-2xl card-hover border border-slate-100">
+                    <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center mb-4 text-2xl">⚖️</div>
+                    <h3 class="text-2xl font-bold mb-3">Pour les Avocats</h3>
+                    <p class="text-slate-600 mb-4">Ne laissez plus un client potentiel partir chez la concurrence.</p>
+                    <ul class="text-left text-slate-700 space-y-2">
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✔</span> Qualification des dossiers clients (premier tri)</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✔</span> Prise de rendez-vous pour consultations</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✔</span> Réponses aux questions fréquentes (honoraires, etc.)</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✔</span> Confidentialité et secret professionnel</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sécurité (Crucial) -->
+    <section id="securite" class="py-16 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                <h2 class="text-3xl font-bold mb-4">Sécurité et Confidentialité Absolues</h2>
+                <p class="text-slate-400 mb-6">Nous savons que pour un médecin ou un avocat, la fuite de données est inacceptable. NourAI est conçu avec la sécurité au cœur de son architecture.</p>
+                <ul class="space-y-3">
+                    <li class="flex items-center"><span class="text-indigo-400 mr-3 text-xl">🔒</span> Conforme RGPD (Hébergement européen)</li>
+                    <li class="flex items-center"><span class="text-indigo-400 mr-3 text-xl">🚫</span> Aucune donnée utilisée pour entraîner l'IA</li>
+                    <li class="flex items-center"><span class="text-indigo-400 mr-3 text-xl">🔑</span> Chiffrement de bout en bout</li>
+                </ul>
+            </div>
+            <div class="md:w-1/2 bg-slate-800 p-8 rounded-2xl border border-slate-700">
+                <h3 class="font-bold text-xl mb-4">L'IA ne remplace pas votre expertise, elle vous fait gagner du temps.</h3>
+                <p class="text-slate-400">L'assistant gère la logistique et les questions basiques. Si une situation nécessite votre attention, l'IA vous alerte immédiatement et transfère le dossier.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section id="contact" class="py-20 bg-indigo-600">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+            <h2 class="text-4xl font-bold mb-4">Prêt à automatiser votre secrétariat ?</h2>
+            <p class="text-indigo-100 text-lg mb-8">Essayez NourAI gratuitement pendant 14 jours. Aucune carte bancaire requise.</p>
+            <form action="#" method="POST" class="flex flex-col sm:flex-row gap-4 justify-center max-w-xl mx-auto">
+                <input type="email" placeholder="Votre email professionnel" class="flex-1 px-5 py-3 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-white" required>
+                <button type="submit" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-8 py-3 rounded-lg transition">Commencer</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center text-sm">
+            <p>&copy; 2024 NourAI.site. Tous droits réservés.</p>
+            <p class="mt-2"><a href="#" class="hover:text-white">Mentions légales</a> | <a href="#" class="hover:text-white">Politique de confidentialité (RGPD)</a></p>
+        </div>
+    </footer>
+
+</body>
+</html>
+    `;
+
+    return new Response(html, {
+      headers: {
+        "content-type": "text/html;charset=UTF-8",
+      },
+    });
+  },
+};
